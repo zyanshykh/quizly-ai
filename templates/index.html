@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-950 text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizly AI🔥</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .option { transition: all 0.3s; }
+    .option:hover { transform: translateX(10px); }
+    .fade-in { animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+  <div class="max-w-3xl mx-auto p-6">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+        🧠 Quizly AI🔥
+      </h1>
+      <p class="text-gray-400 mt-2">Enter any topic, and the AI will generate a quiz for you!!</p>
+    </div>
+
+    <!-- Category Buttons -->
+    <div id="categories" class="grid grid-cols-3 md:grid-cols-6 gap-3 mb-8"></div>
+
+    <!-- Input Area -->
+    <div id="setup" class="bg-gray-900 rounded-3xl p-8 shadow-2xl">
+      <input id="topic" type="text" placeholder="Enter topic (e.g. Python, World War 2...)" 
+             class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-6 py-5 text-lg focus:outline-none focus:border-blue-500">
+
+      <div class="grid grid-cols-2 gap-4 mt-6">
+        <div>
+          <label for="num_questions" class="block text-sm mb-2">Questions</label>
+          <select id="num_questions" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4" title="Number of questions">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm mb-2">Difficulty</label>
+          <select id="difficulty" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4" title="Difficulty level">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="generateQuiz()" 
+              class="w-full mt-8 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 py-5 rounded-2xl font-semibold text-xl transition">
+        Generate Quiz ✨
+      </button>
+    </div>
+
+    <!-- Quiz Area -->
+    <div id="quiz-area" class="hidden">
+      <div class="flex justify-between items-center mb-6">
+        <div id="question-counter" class="text-xl font-semibold"></div>
+        <div id="timer" class="bg-red-500/20 text-red-400 px-6 py-2 rounded-2xl font-mono text-xl"></div>
+      </div>
+      <div id="question-container" class="bg-gray-900 rounded-3xl p-8 min-h-[400px]"></div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden bg-gray-900 rounded-3xl p-8">
+      <h2 class="text-4xl font-bold text-center mb-4">Quiz Complete!</h2>
+      <div id="score" class="text-7xl font-bold text-center my-6"></div>
+      <div id="review" class="space-y-6 max-h-[500px] overflow-y-auto"></div>
+      
+      <div class="flex gap-4 mt-10">
+        <button onclick="restart()" class="flex-1 py-4 bg-gray-700 hover:bg-gray-600 rounded-2xl font-semibold">New Quiz</button>
+        <button onclick="downloadQuiz()" class="flex-1 py-4 bg-blue-600 hover:bg-blue-700 rounded-2xl font-semibold">Download JSON</button>
+        <button onclick="shareQuiz()" class="flex-1 py-4 bg-green-600 hover:bg-green-700 rounded-2xl font-semibold">Share</button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="mt-12">
+      <h3 class="text-xl font-semibold mb-4 flex items-center gap-2"><i class="fas fa-history"></i> Recent Quizzes</h3>
+      <div id="history" class="space-y-3"></div>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="bg-Black-900 border-t border-gray-800 py-6 mt-auto">
+    <div class="max-w-3xl mx-auto px-6 text-center text-gray-500 text-sm">
+      <p>Developed by Zayyan Sheikh ❤️ using Gemini AI </p>
+      <p class="mt-1 ">© 2026 Quizly AI 🔥 | Free to Use</p>
+    </div>
+  </footer>
+  
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
